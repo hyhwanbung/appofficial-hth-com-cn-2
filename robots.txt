@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hyhwanbung.github.io/appofficial-hth-com-cn-2/sitemap.xml
