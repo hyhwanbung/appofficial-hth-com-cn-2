@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leyu · 站点简介与可信说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3f2ee;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 2rem 1.5rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1080px;
+            width: 100%;
+        }
+
+        /* —— Hero 横幅 —— */
+        .hero {
+            background: #eae7e0;
+            border-radius: 42px 12px 42px 12px;
+            padding: 3.5rem 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.04);
+            border: 1px solid #d8d4cc;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 380;
+            letter-spacing: -0.02em;
+            color: #29261f;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h1 small {
+            font-size: 1.4rem;
+            font-weight: 300;
+            display: block;
+            margin-top: 0.5rem;
+            color: #5f5a51;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 1.2rem auto 0;
+            color: #4a453c;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #d6d1c8;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #302c24;
+            border: 1px solid #c2bcb1;
+            margin-top: 1.2rem;
+        }
+
+        /* —— 卡片分区 —— */
+        .card-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #dfdbd3;
+            border-radius: 32px;
+            padding: 2rem 2.4rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.03);
+            transition: box-shadow 0.15s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px -6px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            border-bottom: 1px solid #e6e1d9;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            color: #36322b;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: #3f3b34;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.4rem;
+            font-size: 1rem;
+            color: #4b453b;
+        }
+
+        .card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #b0a99b;
+        }
+
+        .highlight-link {
+            color: #3a5f5c;
+            text-decoration: none;
+            font-weight: 450;
+            border-bottom: 1px dashed #bcc9c4;
+            transition: border-bottom 0.2s, color 0.2s;
+        }
+
+        .highlight-link:hover {
+            color: #1f3d3a;
+            border-bottom: 1px solid #1f3d3a;
+        }
+
+        .inline-link {
+            color: #3a5f5c;
+            text-decoration: none;
+            font-weight: 450;
+        }
+
+        .inline-link:hover {
+            text-decoration: underline;
+        }
+
+        /* —— FAQ 摘要（简洁融合） —— */
+        .faq-mini {
+            margin-top: 1.8rem;
+        }
+
+        .faq-mini details {
+            border-top: 1px solid #eeeae2;
+            padding: 0.8rem 0;
+        }
+
+        .faq-mini details summary {
+            cursor: pointer;
+            font-weight: 420;
+            color: #2f332d;
+            padding: 0.2rem 0;
+            list-style: none;
+        }
+
+        .faq-mini details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-mini details summary::before {
+            content: "▸ ";
+            color: #8d877b;
+        }
+
+        .faq-mini details[open] summary::before {
+            content: "▾ ";
+        }
+
+        .faq-mini details p {
+            margin: 0.6rem 0 0.2rem 1.4rem;
+            color: #555048;
+            font-size: 0.98rem;
+        }
+
+        /* —— 页尾 —— */
+        .footer-note {
+            margin-top: 2.8rem;
+            padding: 1.6rem 2rem;
+            background: #e7e3db;
+            border-radius: 40px 8px 40px 8px;
+            border: 1px solid #d2ccc2;
+            text-align: center;
+            font-size: 1rem;
+            color: #3b3730;
+        }
+
+        .footer-note a {
+            color: #2d4f4c;
+            text-decoration: none;
+            font-weight: 450;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* —— 响应式 —— */
+        @media (max-width: 680px) {
+            body {
+                padding: 1.2rem 1rem 2.5rem;
+            }
+
+            .hero {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero h1 small {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 1.6rem 1.5rem;
+            }
+
+            .card h2 {
+                font-size: 1.4rem;
+            }
+
+            .card ul {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .footer-note {
+                padding: 1.2rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .hero {
+                border-radius: 28px 8px 28px 8px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- HERO 横幅 -->
+    <header class="hero">
+        <h1>
+            leyu
+            <small>信息门户 · 索引介绍</small>
+        </h1>
+        <p>
+            一份关于站点背景、服务定位与可信细节的温和说明，帮助你快速了解 <a href="https://portal-index-leyu.com" class="inline-link">leyu</a> 所扮演的角色。
+        </p>
+        <span class="badge">基于实际场景 · 客观参考</span>
+    </header>
+
+    <!-- 三段自然介绍 + 附加卡片 -->
+    <section class="card-section">
+
+        <!-- 卡片 1：站点背景与说明 -->
+        <article class="card">
+            <h2>站点背景与定位</h2>
+            <p>
+                <a href="https://portal-index-leyu.com" class="highlight-link">leyu</a> 是一个聚合式信息索引页面，并非单一功能的工具或产品。它整合了若干指向不同资源与信息的路径，为有特定需求的访问者提供一个结构清晰的起始参考点。
+            </p>
+            <p>
+                从内容组织来看，该站点更偏向于提供一种分类导航式的体验，避免信息分散于多层页面之下。无论是查找常见资源，还是了解某一领域的索引汇总，leyu 都试图以简洁的方式呈现初步脉络。
+            </p>
+            <p>
+                值得注意的是，该站点本身不存储敏感或违规内容，所有链接均指向公开可访问的第三方页面。访问者在使用时应自行判断所转入页面的适宜性与安全性。
+            </p>
+        </article>
+
+        <!-- 卡片 2：特点与使用场景 -->
+        <article class="card">
+            <h2>特点与适用场景</h2>
+            <p>
+                在日常使用中，<a href="https://portal-index-leyu.com" class="highlight-link">leyu</a> 比较适合需要快速浏览某个领域常见入口的用户。站点设计上减少了冗余装饰，把注意力放在链接的分类和简明标注上。
+            </p>
+            <p>
+                例如，当你想了解某些平台的信息汇总，或者希望找到一些分散在互联网各处的常用地址时，leyu 可以充当一个轻量级的中转页面。它不强调深度内容，而是提升“找到并前往”的效率。
+            </p>
+            <ul>
+                <li>分类清晰，减少跳转步骤</li>
+                <li>页面轻量，加载迅速</li>
+                <li>定期维护链接的有效性</li>
+                <li>不收集个人隐私信息</li>
+            </ul>
+            <p>
+                当然，任何索引页面都无法保证所有外部链接永远有效，建议访问者遇到失效链接时通过站点内其他线索自行查找。
+            </p>
+        </article>
+
+        <!-- 卡片 3：可信说明与常见疑问摘要 -->
+        <article class="card">
+            <h2>可信说明与 FAQ 摘要</h2>
+            <p>
+                关于 <a href="https://portal-index-leyu.com" class="highlight-link">leyu</a> 的运营背景：站点由个人维护，目的是整理与分享公开可用的网络资源索引，不涉及商业推广或付费推荐。所有链接均基于客观收录，不保证排名或优先级。
+            </p>
+
+            <div class="faq-mini">
+                <details>
+                    <summary>leyu 是否收集浏览数据？</summary>
+                    <p>站点本身不部署任何分析脚本或追踪工具，不记录 IP、Cookie 或浏览行为。第三方链接页面可能有自己的隐私政策，请分别了解。</p>
+                </details>
+                <details>
+                    <summary>链接失效怎么办？</summary>
+                    <p>可以通过站点内相近分类的备选链接尝试，或使用搜索引擎查找最新地址。维护者会定期检查，但无法实时更新所有外部链接。</p>
+                </details>
+                <details>
+                    <summary>可以提交新的收录建议吗？</summary>
+                    <p>目前站点未设置公开提交入口，但维护者会通过自有渠道关注资源变动。感谢你的关注与理解。</p>
+                </details>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- 页尾访问提示 -->
+    <footer class="footer-note">
+        <p>
+            🌿 如果你希望直接了解 <a href="https://portal-index-leyu.com">leyu</a> 当前提供的索引内容，
+            可以随时访问该站点，根据分类浏览你感兴趣的领域。
+        </p>
+        <p style="margin-top: 0.6rem; font-size: 0.95rem; color: #5b5549;">
+            建议搭配浏览器书签使用，保持信息路径简洁有效。
+        </p>
+    </footer>
+
+</div>
+</body>
+</html>
