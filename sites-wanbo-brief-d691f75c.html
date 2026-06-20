@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万博体育 · 回归与收藏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            color: #2c2e33;
+        }
+        a {
+            color: #b8860b;
+            text-decoration: none;
+            transition: color 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        a:hover {
+            color: #8b6508;
+            border-bottom-color: #b8860b;
+        }
+
+        /* 深色头图 hero */
+        .hero {
+            background: linear-gradient(145deg, #0b0e11 0%, #1b1f26 100%);
+            color: #ebecf0;
+            padding: 4rem 2rem 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -10%;
+            width: 120%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(184,134,11,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto;
+            color: #c8cbd1;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        /* 通用区容器 */
+        .section {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 450;
+            margin-bottom: 2rem;
+            color: #1c1e22;
+            border-left: 4px solid #b8860b;
+            padding-left: 1rem;
+        }
+
+        /* 优势区 — 卡片 */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 1.8rem 1.5rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eceef0;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #1f2229;
+            margin-bottom: 0.6rem;
+        }
+        .card p {
+            color: #4d5159;
+            font-size: 0.95rem;
+        }
+
+        /* 说明区 — 双列 */
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+        .two-col > div {
+            flex: 1 1 280px;
+        }
+        .two-col h3 {
+            font-size: 1.3rem;
+            font-weight: 480;
+            margin-bottom: 0.75rem;
+            color: #1d2027;
+        }
+        .two-col p {
+            color: #3f434b;
+            margin-bottom: 1rem;
+        }
+        .note-box {
+            background: #f2f4f6;
+            padding: 1.4rem 1.6rem;
+            border-radius: 12px;
+            border-left: 3px solid #b8860b;
+            margin-top: 1.2rem;
+        }
+
+        /* FAQ 摘要 */
+        .faq-list {
+            list-style: none;
+        }
+        .faq-item {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #e2e4e8;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: #1a1d23;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+        .faq-question::before {
+            content: "▸";
+            color: #b8860b;
+            font-weight: 700;
+        }
+        .faq-answer {
+            color: #51565e;
+            padding-left: 1.4rem;
+            font-size: 0.95rem;
+        }
+
+        /* 底部链接区 */
+        .footer-links {
+            background: #f0f1f3;
+            padding: 2.2rem 2rem;
+            text-align: center;
+            border-top: 1px solid #dadde2;
+        }
+        .footer-links p {
+            max-width: 700px;
+            margin: 0 auto 0.6rem;
+            color: #44484f;
+            font-size: 0.96rem;
+        }
+        .footer-links .small-note {
+            color: #767b85;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 3rem 1.2rem 2.5rem;
+            }
+            .section {
+                padding: 2.5rem 1.2rem;
+            }
+            .card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>再次相遇，依旧熟悉</h1>
+    <p>对许多人来说，一个值得信赖的陪伴值得反复回来。无论何时想起，<a href="https://sites-wanbo.com" style="color:#d4a837; border-bottom: 1px solid #d4a837;">万博体育</a>就在那里，保持着它一贯的节奏与温度。收藏它，就像收藏一个安稳的坐标。</p>
+</header>
+
+<!-- 优势区：以“持续关注的理由”展开 -->
+<section class="section">
+    <h2 class="section-title">每次回来，都有新感受</h2>
+    <div class="advantage-grid">
+        <div class="card">
+            <h3>保持更新，不落俗套</h3>
+            <p>内容与体验始终在迭代，但不会为了变化而失去熟悉感。无论是界面还是信息，都会让你觉得刚刚好。</p>
+        </div>
+        <div class="card">
+            <h3>稳定如一，可以依靠</h3>
+            <p>从加载速度到交互反馈，它不会在一次访问中表现得很好，下一次却判若两地。稳定本身就是一种尊重。</p>
+        </div>
+        <div class="card">
+            <h3>无压力浏览，不打扰</h3>
+            <p>没有铺天盖地的弹窗或强迫式引导。你可以在自己方便的时候回来，而不是被一次次“提醒”催促。</p>
+        </div>
+        <div class="card">
+            <h3>记得你的选择</h3>
+            <p>收藏夹里的链接不会落灰，因为它值得经常点开。一些细微的设置偏好也会被记住，就像老朋友一样。</p>
+        </div>
+    </div>
+</section>
+
+<!-- 说明区：收藏与再次访问的意义 -->
+<section class="section" style="padding-top: 0;">
+    <div class="two-col">
+        <div>
+            <h3>收藏，是不言说的信任</h3>
+            <p>当你在浏览器里保存一个链接，往往不只是为了记住地址，而是希望在未来某个时刻能轻松回到那个地方。<a href="https://sites-wanbo.com">万博体育</a>就是这样一个值得放进书签栏的名字——不声张，但可靠。</p>
+            <p>很多人习惯把常用的网站放在最顺手的位置，因为打开它们的动作几乎变成了一种条件反射。一次访问之后，第二次、第三次便会自然发生。</p>
+        </div>
+        <div>
+            <h3>再次访问，如同回家</h3>
+            <p>好的网站不会让你每次都要重新适应。布局、语气、交互逻辑都保持清晰一致，哪怕隔了几周再回来，你仍然知道去哪里找需要的内容。</p>
+            <div class="note-box">
+                <strong>一点提示：</strong> 如果你之前来过这里，可能会发现有些细节有了细微的变化——页面更清爽，信息更直接。但核心的体验始终没变，那种熟悉感依然在。
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ 摘要：关于收藏与访问的小问答 -->
+<section class="section" style="padding-top: 0;">
+    <h2 class="section-title">常见疑问摘要</h2>
+    <ul class="faq-list">
+        <li class="faq-item">
+            <div class="faq-question">为什么值得再次访问？</div>
+            <div class="faq-answer">内容会定期梳理，同时保留经典的板块。你既可以找到新信息，又不会觉得陌生。适合放在收藏夹里慢慢看。</div>
+        </li>
+        <li class="faq-item">
+            <div class="faq-question">我该怎样记住这个页面？</div>
+            <div class="faq-answer">最简单的方式就是用浏览器的书签功能收藏它。下次直接点击书签，省去搜索的麻烦。或者你也可以记住这个名字——<a href="https://sites-wanbo.com">万博体育</a>，随时回来。</div>
+        </li>
+        <li class="faq-item">
+            <div class="faq-question">长时间不访问，会不会有什么变化？</div>
+            <div class="faq-answer">不会有大刀阔斧的改动让你感到错位。即使隔了很久再回来，你依然能轻松找到之前熟悉的板块，页面只会变得更好用，而不是更复杂。</div>
+        </li>
+    </ul>
+</section>
+
+<!-- 底部链接区 -->
+<footer class="footer-links">
+    <p>无论你是第一次造访，还是又一次回来，这里都保持着一贯的诚挚。<br>
+    <a href="https://sites-wanbo.com">万博体育</a> 始终欢迎你，就像欢迎一位常客。</p>
+    <p class="small-note">收藏即默认 · 常回来看看 · 体验自然延续</p>
+</footer>
+
+</body>
+</html>
