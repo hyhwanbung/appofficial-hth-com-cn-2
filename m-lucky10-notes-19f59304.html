@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>资料索引 · 澳洲幸运10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f3f5f8;
+            color: #1e2229;
+            line-height: 1.6;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: linear-gradient(145deg, #0f141f 0%, #1b2537 100%);
+            color: #dce3ef;
+            padding: 4rem 1.5rem 3.8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%; right: -20%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(56, 168, 215, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.8rem;
+            color: #f0f4fc;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .hero .sub {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0.8rem auto 1.2rem;
+            font-weight: 300;
+        }
+        .hero .meta-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #b4c6dc;
+        }
+
+        /* 浅色正文区 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.4rem 1.5rem 4rem;
+        }
+
+        /* 信息卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, transform 0.15s;
+            border: 1px solid #eaedf2;
+        }
+        .card:hover {
+            box-shadow: 0 14px 34px rgba(0,0,0,0.07);
+            transform: translateY(-4px);
+        }
+        .card .icon {
+            display: inline-flex;
+            width: 44px; height: 44px;
+            background: #eef2f7;
+            border-radius: 14px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 0.9rem;
+            color: #1b3b5c;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #0f1a2c;
+            letter-spacing: 0.01em;
+        }
+        .card p {
+            color: #2e3848;
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        /* 特色区域 —— 适合人群 + 场景 混合 */
+        .insight-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2.2rem 0 2.5rem;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2rem 2.2rem;
+            border: 1px solid #e3e8f0;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .insight-item {
+            flex: 1 1 200px;
+        }
+        .insight-item h4 {
+            font-size: 1.0rem;
+            font-weight: 500;
+            color: #0f1f33;
+            border-bottom: 2px solid #cbd5e3;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.9rem;
+            display: inline-block;
+        }
+        .insight-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .insight-item li {
+            padding: 0.35rem 0;
+            font-size: 0.98rem;
+            color: #2a3445;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .insight-item li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: #3f6b9b;
+            font-weight: bold;
+        }
+
+        /* 自然链接段落 */
+        .link-note {
+            background: #f8faff;
+            border-left: 4px solid #2b5c8a;
+            padding: 1.4rem 1.8rem;
+            border-radius: 0 16px 16px 0;
+            margin: 2rem 0 1.2rem;
+            line-height: 1.8;
+            color: #1e293b;
+            font-size: 1.02rem;
+        }
+        .link-note a {
+            color: #175a8f;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #175a8f;
+            transition: border 0.15s, color 0.1s;
+        }
+        .link-note a:hover {
+            color: #0d3b5e;
+            border-bottom: 1px solid #0d3b5e;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            margin-top: 2.8rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.4rem;
+        }
+        .faq-item {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid #e7ecf3;
+        }
+        .faq-item q {
+            font-weight: 470;
+            color: #112437;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-style: normal;
+        }
+        .faq-item .ans {
+            font-size: 0.92rem;
+            color: #3e4b5e;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #d9e0ea;
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6a7b8e;
+            margin-top: 2.8rem;
+            border-top: 1px solid #e2e7ef;
+            padding-top: 2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 580px) {
+            .hero h1 { font-size: 1.9rem; }
+            .card-grid { gap: 1.2rem; }
+            .insight-block { padding: 1.5rem; }
+            .insight-item { flex-basis: 100%; }
+            .link-note { padding: 1rem 1.2rem; }
+        }
+
+        @media (min-width: 768px) {
+            .hero { padding: 5rem 2rem 4.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>澳洲幸运10 · 资料整理</h1>
+    <p class="sub">从数字序列到信息索引，用卡片式结构梳理基础内容与适用场景</p>
+    <span class="meta-tag">信息卡片 · 自然叙述</span>
+</header>
+
+<main class="container">
+
+    <!-- 用途卡片 + 主视觉卡片混合 -->
+    <div class="card-grid">
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>数字序列参考</h3>
+            <p>整理常见开奖数字分布与统计特征，为观察者提供结构化的历史序列索引。不预测，仅陈列。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔍</div>
+            <h3>信息聚合方向</h3>
+            <p>将分散的术语、规则说明、更新日志汇集为简明条目，减少信息碎片，方便快速回溯。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧩</div>
+            <h3>玩法规则简述</h3>
+            <p>以清晰条目解释基本游戏方式、选号范围与中奖结构，不含诱导性表达，仅作规则索引。</p>
+        </div>
+    </div>
+
+    <!-- 适合人群 + 场景 混合区块 -->
+    <div class="insight-block">
+        <div class="insight-item">
+            <h4>适合人群</h4>
+            <ul>
+                <li>希望了解数字游戏结构的初学者</li>
+                <li>对概率分布有基础兴趣的观察者</li>
+                <li>需要一份整洁规则说明的查阅者</li>
+            </ul>
+        </div>
+        <div class="insight-item">
+            <h4>常见使用场景</h4>
+            <ul>
+                <li>浏览历史序列用于个人统计练习</li>
+                <li>作为规则备忘录随时翻阅</li>
+                <li>与朋友讨论时提供客观参考</li>
+            </ul>
+        </div>
+        <div class="insight-item">
+            <h4>索引特点</h4>
+            <ul>
+                <li>条目式呈现，降低阅读负担</li>
+                <li>不包含承诺性语言</li>
+                <li>定期核对基础信息</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 —— 嵌入“澳洲幸运10” -->
+    <div class="link-note">
+        如果你正在寻找一份可直接查阅的数字游戏资料页，或许可以看一看 
+        <a href="https://m-lucky10.com">澳洲幸运10</a> 的公开信息。这个页面以条目和卡片整理为主，适合快速浏览规则与历史参考，不包含分析结论或投资建议。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <div class="faq-item">
+            <q>澳洲幸运10 是什么类型的游戏？</q>
+            <div class="ans">基于数字选择的即时开奖类游戏，每期从 1–10 中开出若干号码，玩法围绕选号与位置展开。</div>
+        </div>
+        <div class="faq-item">
+            <q>资料页会实时更新吗？</q>
+            <div class="ans">本索引页定期同步公开规则说明，不保证分钟级刷新，建议以官方最新公告为准。</div>
+        </div>
+        <div class="faq-item">
+            <q>是否有策略或技巧推荐？</q>
+            <div class="ans">本页仅做信息整理，不提供任何策略、预测或技巧，请基于个人判断参与。</div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- 再一段自然嵌入链接的叙述（第二次出现 a 标签，但保持不同语境） -->
+    <p style="margin: 1.2rem 0 0.6rem; color: #2e3b4d;">
+        对于希望系统了解数字类游戏框架的读者，<a href="https://m-lucky10.com" style="color: #175a8f; text-decoration: none; border-bottom: 1px dotted #2b5c8a;">澳洲幸运10</a> 的公开说明页面可以作为基础信息源之一。建议同时对比多个渠道的规则解释。
+    </p>
+
+    <div class="footer-note">
+        内容基于公开资料整理 · 仅供信息索引参考
+    </div>
+
+</main>
+
+</body>
+</html>
